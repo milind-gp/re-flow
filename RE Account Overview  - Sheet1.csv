@@ -1,0 +1,96 @@
+Observations,Challenges,Requirement from RE,Reason/Solution/Development/,Need more understanding ,Priority to Go Live
+Vehicle Checkin,1.Duplicate the enter in both paper and tablet(RE App) ,,Appointment is not connected with MSD,,
+Security Recieves the customer,2.Security selects the job category(Appoint/Walkin),,First come first serve for customer entry,,
+Appointment customer sheet-Having a sheet which has all the appointment customer of that day ,,,Customer gets a appointment over WA one day prior to appointment date,,
+To record walk in customer sheet,,,,,
+"Record vehicle details, customer details,type of service(Free or Paid)",,,,,
+Vehicle Inward,,,,,
+post security entry-SC creates a JC for the customer,1.Duplicate the customer entry,,,,
+"SC enters the customer voice, adds photos and under periodic maintainance selects the package and creates JC",2.Verbal communication between departments ,"The system shall retrieve the existing Job Card information from MSD.
+The system shall retrieve customer master data and vehicle master data
+from MSD.",Integration with MSD and GP,,
+"If its not under periodic maintainance,then SC inspection is required and he gives verbal PDT","3.Providing PDT precisely in the system with the knowledge of bay availabality,techician availabality, pending vehicles,complexity of services,parts availabality and workshop timings(8am - 7pm)",,"Prioritization based on:
+- High priority job
+- Earliest PDT
+Active workload decided by 
+- Service approved
+- Parts Available
+- Std Labour hours
+Bay Capacity
+- No of vacant Bays
+- Grouping of bays based on service catagory
+Technician Availablity
+- Attendance
+- active shift timing
+- expertise
+- Speed
+- FQI failed
+- historical completion trend
+Job Complexity
+- troubleshoots
+- additional services / parts
+- sudden failure/ part malfunction
+Approval turnaround time
+- Customer's approval for main+additional
+- Insurance company approval
+- Customer's approval for additional Parts 
+Parts Unavailability
+- calculate parts E.T.A through PM indicating while ordering","1.To provide PDT- to understand each outlet has how many bay,washing spots
+2.Bay grouping based on service category?
+",
+Post that JC is printed and take customer sign as approval,4.Availabality of SC & Technicians ,,,,
+"Tags of service type(Appointment,walkin,accidental repair) are assigned to each vehicle after the JC is created,","5.Priority of each service is either based on 
+1.First come first serve
+2.Appointment customer ",,Each tag has to be defined and attached in the jobcard as a reference.,How are jobs prioritized? ,
+Moves the JC to washing bay,6.Visibality or accoutabality of washing bay performance ,,"1.Once a JC is created the first stage to be allocated is washing pending(solutiuon should have a inteligence of skipping the washing bay if service bay is empty).
+2.Washer to be auto assigned 
+3.Second stage is washing in progress if the the washer starts his clock againt the JC and once the washer completes the JC to be automatically moved to Waiting for bay allocation if the bays are not empty.",,
+No images captured pre & post washing,,,Washing supervisor has to have an option to take pre and post washing images against the JC.,,
+Execution Phase,,,,,
+Floor manaer has no visibility for no. of vehicles in pending,Floor manager can view monitoring board to know no. of bikes waiting for bay allocation,,Service monitoring board,,
+"After the bay is alloacted technicians are assigned the the job to start the inspection manually.
+",Automated technician allotment,,"- attendance
+- active shift timing
+- closest skills to allign the repair
+- tech unavalibale post allocation - push notify FM",How will the system identify that tech unavalibale post allocation?,
+Technician performs the inspection manually over a paper ,Digitalization of inspection,,available via link sent to the customer,,
+No accountability of time spent for diagnosis/inspection on vehicle by technician,Diagnose/Inspection time stamp and record technician timings to give accurate tech occupancy,,Clock in and clock out for inspection/diagnose added as a service under each jobcard,"- Diagonsis bechmark hrs based on the type of diagonsis to be understood?
+- Diagnose is chargeable if customer rejects the repair?",
+User based Inspection workflow stagewise,"Tech
+Floor Manager
+Parts Manager
+SC
+
+All perform their tasks systematically ",,"Tech inspects > save draft
+FM adds services & Prices> save draft
+PM adds parts & prices> save draft
+SC reviews & saves & sends to the customer
+
+REQUIREMENT: need filter option for drafts & push notification
+a) inspection required
+b) services required
+c) parts required
+d) customer approval required
+e) user limitation to add other items",,
+No Transperancy with proofs of damages,Attach photos and videos of damaged parts,,Available on the inspection page,,
+No archieve of rejected services for next level upsales,Record & pop-up rejected services in next visit,,Pop up while adding services in the next visit JC,,
+"No recommended services for specific season, milegae",,,available while creating JC,,
+No recommended/ linked parts for specific service,,,available while creating JC,,
+Customer approval is taken by SC via call/whatsapp,Digital customer approval,,,,
+Status of each stages of repair is not notified to the customer ,Customer knows the live status with communicating with SC,,Available in live tracking link,,
+No accountability of time spent for repairs/service line item on vehicle by technician,Repairs/service line time stamp and record technician timings to give accurate tech occupancy,,Available to see the assigned jobs and perform clock in and clock out against each jobcard by the technician,,
+Technician performance & productivity report n/a,"- illistrative reports showing time spent against std labour hrs
+- productivity in income, percentage
+- delayed jobs ",,reports available in GP,,
+Parts Manager calls Floor manager when parts avail/non avail,Push notification & auto update status when parts allocated to delivery bins,,technician+FM gets notification when parts ready at parts window,,
+Verbal assignment to FQI inspector,Visibality of tasks and tracking,,"Post the technician clockout /completes the job , push notification to FQI inspector and change the status to FQI pending in service monitoring board",,
+FQI is currently done manually without any option to add the FQI comments/photos thorugh the system,Digital FQI ,,Available through FQI customised sheet with images and comments,,
+Test Ride not mandatory for specific repairs,System locked manadatory process to capture images & perform test rides,,"Need development
+- mandate test ride
+
+if failed FQI:
+- reassign the same tech
+- allot re-repair immediately followed by thr ongoing job/task",List of service category which require test ride as mandatory?,
+No automated or system generated warning if the heath card is missing on a jobcard,,,"Need development
+Fetch the health card from MSD for FQI inspector reference during final QC if health card is not present the system should send a warning telling no health card missing. ",,
+,,,,,

@@ -1,0 +1,14 @@
+node_modules
+dist
+data
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
+.env
+coverage
+vendor/
+.explainer/
+.explainer-scenes/
+# Frame stills are working files; the MP4 and the one README still are kept.
+explainer-walkthrough-*.jpg

@@ -1,0 +1,67 @@
+Section,Permission,Security,Service Consultant,Technician,Floor Manager,Spare Parts Manager,Washing Supervisor,FQI Inspector,Works Manager,Platform Admin
+Permissions,approval.record,-,Allowed,-,-,-,-,-,-,-
+Permissions,attendance.self,Allowed,Allowed,Allowed,Allowed,Allowed,Allowed,Allowed,Allowed,Allowed
+Permissions,bay.manage,-,-,-,Allowed,-,-,-,Allowed,-
+Permissions,dashboard.view,-,Allowed,-,-,-,-,-,Allowed,-
+Permissions,fqi.act,-,-,-,-,-,-,Allowed,-,-
+Permissions,gatepass.verify,Allowed,-,-,-,-,-,-,-,-
+Permissions,insurance.record,-,Allowed,-,-,-,-,-,Allowed,-
+Permissions,inward.create,Allowed,-,-,-,-,-,-,-,-
+Permissions,job.assign,-,-,-,Allowed,-,-,-,Allowed,-
+Permissions,job.view.all,-,-,-,Allowed,-,-,-,Allowed,-
+Permissions,job.view.gate,Allowed,-,-,-,-,-,-,-,-
+Permissions,job.view.own,-,Allowed,Allowed,-,-,-,-,-,-
+Permissions,job.view.queue,-,Allowed,-,-,Allowed,Allowed,Allowed,-,-
+Permissions,labour.correct,-,-,-,Allowed,-,-,-,Allowed,-
+Permissions,part.pickup,-,-,Allowed,-,-,-,-,-,-
+Permissions,payment.handover,-,Allowed,-,-,-,-,-,-,-
+Permissions,pdt.manage,-,Allowed,-,-,-,-,-,-,-
+Permissions,recommendation.raise,-,-,Allowed,-,-,-,-,-,-
+Permissions,reports.view,-,-,-,-,-,-,-,Allowed,-
+Permissions,sc.reassign,-,-,-,-,-,-,-,Allowed,-
+Permissions,settings.manage,-,-,-,-,-,-,-,Allowed,Allowed
+Permissions,spare.allocate,-,-,-,-,Allowed,-,-,-,-
+Permissions,spare.quote,-,-,-,-,Allowed,-,-,-,-
+Permissions,spare.structure,-,-,-,Allowed,-,-,-,-,-
+Permissions,task.run,-,-,Allowed,-,-,-,-,-,-
+Permissions,voc.capture,-,Allowed,-,-,-,-,-,-,-
+Permissions,wash.act,-,-,-,-,-,Allowed,-,-,-
+
+Section,Item,Who can act,Source of truth
+Stage,Create inward at the gate,Security,commandGuards + requirePermission(inward.create)
+Stage,"Capture VoC, walkaround and commit PDT",Service Consultant (own jobs),ROLE_PERMISSIONS.SC
+Stage,Link the MSD job card and route the job,"SC, Floor Manager, Works Manager",commandGuards.jobCardReady
+Stage,Pre-wash and post-wash,"Washing Supervisor, Floor Manager, Works Manager",commandGuards.startPreWash / completePostWash
+Stage,"Assign or reassign a technician, bay or priority","Floor Manager, Works Manager",commandGuards.assign / reassign / unassign
+Stage,Run task timers and complete work,Assigned Technician; Floor and Works Manager can correct time,commandGuards.startTask / completeTask
+Stage,"Start, pass or reject FQI","FQI Inspector, Works Manager",commandGuards.startFqi / passFqi / rejectFqi
+Stage,Take payment and record handover,"Service Consultant, Security (pass verification), Works Manager",commandGuards.handOver
+Stage,Cancel a job reported cancelled in MSD,"Works Manager, Platform Admin",commandGuards.msdCancelled
+Spares,Raise a part request or service recommendation,Technician (own jobs),ROLE_PERMISSIONS.TECHNICIAN recommendation.raise
+Spares,Structure a request and price the labour,Floor Manager,ROLE_PERMISSIONS.FLOOR_MANAGER spare.structure
+Spares,"Quote SAP price, stock, bin and ETA",Parts Manager,ROLE_PERMISSIONS.PARTS_MANAGER spare.quote
+Spares,Approve or reject quoted work,Service Consultant (own jobs) or the Customer link,ROLE_PERMISSIONS.SC approval.record
+Spares,Allocate the bin and issue goods,Parts Manager,ROLE_PERMISSIONS.PARTS_MANAGER spare.allocate
+Spares,Confirm pickup from the bin,Technician (own jobs),ROLE_PERMISSIONS.TECHNICIAN part.pickup
+Spares,"Return, replace or cancel a part",Parts Manager,ROLE_PERMISSIONS.PARTS_MANAGER spare.allocate
+Recommendation,Apply a mileage or seasonal package,"Service Consultant, Works Manager",ROLE_PERMISSIONS voc.capture
+Insurance,Record the surveyor approval,"Service Consultant, Works Manager",ROLE_PERMISSIONS insurance.record
+Reports,Read reports and revenue,Works Manager,ROLE_PERMISSIONS.WORKS_MANAGER reports.view
+Control,"Manage users, roles and centre settings",Works Manager; Platform Admin onboards centres,ROLE_PERMISSIONS settings.manage
+
+Section,Screen,Security,Service Consultant,Technician,Floor Manager,Spare Parts Manager,Washing Supervisor,FQI Inspector,Works Manager,Platform Admin
+Screens,Live board,View,View,View,View,View,View,View,View,-
+Screens,Gate and inward,Full,-,-,-,-,-,-,View,-
+Screens,Gate pass verification,Full,-,-,-,-,-,-,-,-
+Screens,Appointments,-,View,-,View,-,-,-,View,-
+Screens,"Reception (VoC, walkaround, PDT)",Gate status only,Full (own),View (own),View,-,-,View,View,-
+Screens,Washing,-,-,-,Full,-,Full,-,Full,-
+Screens,Floor and bays,-,-,-,Full,-,-,-,Full,-
+Screens,Technician work,-,-,Full (own),-,-,-,-,-,-
+Screens,Spare parts,-,-,-,Structure,Full,-,-,View,-
+Screens,Stage drafts,-,Approval bucket,Inspection bucket,Services bucket,Parts bucket,-,-,All buckets,-
+Screens,Quality control (FQI),-,-,-,-,-,-,Full,Full,-
+Screens,Payment and handover,Verify pass,Full (own),-,-,-,-,-,Full,-
+Screens,Workshop control,-,-,-,-,-,-,-,Full,-
+Screens,Reports and revenue,-,-,-,-,-,-,-,Full + CSV,-
+Screens,Integrations,-,-,-,-,-,-,-,Full,Full

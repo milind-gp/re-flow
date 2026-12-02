@@ -1,0 +1,22 @@
+{
+  "name": "@workshop/server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --experimental-strip-types --watch-path=src --watch-path=../shared/src src/index.ts",
+    "start": "node --experimental-strip-types src/index.ts",
+    "seed": "node --experimental-strip-types src/db/seed-run.ts",
+    "reset": "node --experimental-strip-types src/db/seed-run.ts --reset",
+    "test": "vitest run --config vitest.config.mts"
+  },
+  "dependencies": {
+    "@workshop/shared": "*",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.5",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,189 @@
+@import '@fontsource/ibm-plex-sans/300.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+
+    --card: 0 0% 96%;
+    --card-foreground: 0 0% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+
+    --primary: 217 91% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 22%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 32%;
+
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 9%;
+
+    --destructive: 0 84% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 217 91% 53%;
+
+    /* Carbon ships a 0px radius. A hairline keeps dense data tables legible. */
+    --radius: 0px;
+
+    --success: 152 69% 31%;
+    --success-bg: 136 52% 86%;
+    --warning: 46 100% 47%;
+    --warning-bg: 48 89% 91%;
+    --info: 217 91% 53%;
+    --info-bg: 214 100% 93%;
+    --error: 0 84% 48%;
+    --error-bg: 0 100% 97%;
+
+    --accent-purple: 271 81% 56%;
+    --accent-teal: 174 100% 24%;
+    --accent-cyan: 188 100% 42%;
+    --accent-magenta: 322 80% 43%;
+  }
+
+  .dark {
+    --background: 0 0% 9%;
+    --foreground: 0 0% 96%;
+
+    --card: 0 0% 15%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 0 0% 15%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 217 91% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 32%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 66%;
+
+    --accent: 0 0% 22%;
+    --accent-foreground: 0 0% 96%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 22%;
+    --input: 0 0% 22%;
+    --ring: 217 91% 53%;
+
+    --success: 152 69% 31%;
+    --success-bg: 150 100% 6%;
+    --warning: 46 100% 47%;
+    --warning-bg: 40 100% 5%;
+    --info: 217 91% 53%;
+    --info-bg: 222 100% 23%;
+    --error: 0 84% 48%;
+    --error-bg: 0 73% 17%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Carbon focuses with a 2px inset ring, never a browser glow. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: -2px;
+  }
+}
+
+@layer utilities {
+  .body-01 {
+    @apply text-sm leading-5 font-normal tracking-[0.16px];
+  }
+  .body-compact-01 {
+    @apply text-sm leading-[1.125rem] font-normal tracking-[0.16px];
+  }
+  .label-01 {
+    @apply text-xs leading-4 font-normal tracking-[0.32px];
+  }
+  .label-02 {
+    @apply text-sm leading-[1.125rem] font-normal tracking-[0.16px];
+  }
+  .helper-text-01 {
+    @apply text-xs leading-4 font-normal tracking-[0.32px];
+  }
+  .caption-01 {
+    @apply text-xs leading-4 font-normal tracking-[0.32px];
+  }
+  .heading-03 {
+    @apply text-xl leading-7 font-normal;
+  }
+  .heading-04 {
+    @apply text-lg leading-6 font-normal;
+  }
+
+  .motion-productive {
+    transition-timing-function: cubic-bezier(0.2, 0, 0.38, 0.9);
+  }
+  .motion-expressive {
+    transition-timing-function: cubic-bezier(0.4, 0.14, 0.3, 1);
+  }
+  .duration-fast-01 {
+    transition-duration: 70ms;
+  }
+  .duration-fast-02 {
+    transition-duration: 110ms;
+  }
+  .duration-moderate-01 {
+    transition-duration: 150ms;
+  }
+  .duration-moderate-02 {
+    transition-duration: 240ms;
+  }
+
+  /* Tabular figures for every number in a table or timer. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Kanban columns scroll horizontally without showing a scrollbar. */
+  .scroll-x-hidden {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  /* The customer simulator renders a physical handset, so it keeps a frame. */
+  .phone-frame {
+    border: 8px solid theme('colors.carbon.gray.90');
+    border-radius: 22px;
+    overflow: hidden;
+    background: theme('colors.carbon.gray.10');
+  }
+
+  /* Photo capture tiles keep their aspect ratio through the migration. */
+  .aspect-photo {
+    aspect-ratio: 4 / 3;
+  }
+}
