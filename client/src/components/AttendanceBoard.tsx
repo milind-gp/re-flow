@@ -95,6 +95,45 @@ export function AttendanceBoard({
       </CardHeader>
       {rows.length === 0 ? (
         <CardContent className="text-sm text-carbon-gray-60">No employees are listed for this centre.</CardContent>
+      ) : compact ? (
+        // The consultant rail is only 320px wide, so the full eight-column table
+        // would need sideways scrolling to read one person. Stack the same facts.
+        <div className="divide-y divide-border">
+          {rows.map((row) => {
+            const status = statusOf(row);
+            const isMe = row.userId === userId;
+            return (
+              <div key={row.userId} className={cn('px-carbon-04 py-carbon-03', isMe && 'bg-carbon-blue-10')}>
+                <div className="flex items-start gap-carbon-02">
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-sm font-medium">
+                      {row.name}
+                      {isMe ? <span className="ml-2 text-[10px] uppercase text-carbon-blue-70">you</span> : null}
+                    </div>
+                    <div className="truncate text-[11px] text-carbon-gray-60">
+                      {ROLE_LABELS[row.role]}
+                      {row.employeeCode ? ` · ${row.employeeCode}` : ''}
+                    </div>
+                  </div>
+                  <Tag size="sm" variant={status.variant}>
+                    {status.label}
+                  </Tag>
+                </div>
+                <div className="mt-carbon-02 flex flex-wrap items-center gap-x-carbon-03 gap-y-1 text-[11px] text-carbon-gray-60">
+                  <span className="tnum">in {row.checkInAt ? formatTime(row.checkInAt) : '—'}</span>
+                  <span className="tnum">
+                    {row.minutesPresent === null
+                      ? 'on floor —'
+                      : `on floor ${Math.floor(row.minutesPresent / 60)}h ${row.minutesPresent % 60}m`}
+                  </span>
+                  <span className="tnum">
+                    {row.openJobCount} job{row.openJobCount === 1 ? '' : 's'}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">

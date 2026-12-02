@@ -109,6 +109,9 @@ export const api = {
 
 export const endpoints = {
   users: () => api.get<import('@workshop/shared').SessionUser[]>('/session/users'),
+  /** Shop clock: the server's current instant plus any simulated offset. */
+  health: () =>
+    api.get<{ status: string; at: string; clockOffsetMinutes: number }>('/health'),
   board: (centreId?: string) =>
     api.get<{
       jobs: any[];

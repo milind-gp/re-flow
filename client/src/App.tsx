@@ -50,6 +50,7 @@ import { ReportsScreen } from './screens/ReportsScreen';
 import { AdminScreen } from './screens/AdminScreen';
 import { JobDrawer } from './components/JobDrawer';
 import { AttendanceControl } from './components/AttendanceControl';
+import { ShopClock } from './components/ShopClock';
 import { NotificationBell } from './components/NotificationBell';
 import { MsdDrawer } from './components/MsdDrawer';
 import { SapDrawer } from './components/SapDrawer';
@@ -179,6 +180,9 @@ function Shell() {
         </span>
 
         <HeaderGlobalBar>
+          {/* The header already carries six actions; the clock appears once there
+              is room for it, at the tablet breakpoint and up. */}
+          <ShopClock className="hidden md:flex" />
           <HeaderGlobalAction
             aria-label="MSD 365 live mirror"
             onClick={() => setDrawer('msd')}
@@ -388,7 +392,7 @@ function UserMenu({
 
   return (
     <div
-      className="absolute right-0 top-12 z-50 max-h-[70vh] w-80 overflow-y-auto bg-background shadow-lg"
+      className="absolute right-0 top-12 z-50 max-h-[70vh] w-80 overflow-y-auto bg-background text-foreground shadow-lg"
       onClick={(e) => e.stopPropagation()}
       role="menu"
     >
@@ -411,10 +415,15 @@ function UserMenu({
                 )}
                 onClick={() => onSwitch(user)}
               >
-                <span className="w-24 shrink-0 text-[10px] uppercase tracking-wide text-carbon-gray-60">
-                  {ROLE_LABELS[user.role]}
+                <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
+                  <span className="w-full truncate text-sm font-medium text-carbon-gray-100">
+                    {user.name}
+                  </span>
+                  <span className="w-full truncate text-[10px] uppercase tracking-wide text-carbon-gray-60">
+                    {ROLE_LABELS[user.role]}
+                    {user.employeeCode ? ` · ${user.employeeCode}` : ''}
+                  </span>
                 </span>
-                <span className="truncate">{user.name}</span>
                 <ChevronRight className="ml-auto h-3 w-3 shrink-0 text-carbon-gray-40" />
               </button>
             ))}

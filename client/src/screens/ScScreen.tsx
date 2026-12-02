@@ -77,17 +77,19 @@ export function ScScreen({
           <p className="caption-01 text-carbon-gray-60">{session.centreName}</p>
         </div>
         <Tabs value={tab} onValueChange={(v) => setTab(v as TabId)} className="flex min-h-0 flex-1 flex-col">
-          <TabsList className="px-carbon-02">
-            <TabsTrigger value="queue" className="text-xs">
+          {/* The 320px consultant rail cannot fit four tabs on one line, so the
+              strip wraps rather than letting Team spill outside the panel. */}
+          <TabsList className="w-full shrink-0 justify-start px-carbon-02">
+            <TabsTrigger value="queue" className="px-carbon-03 text-xs">
               Centre queue ({queue.length})
             </TabsTrigger>
-            <TabsTrigger value="mine" className="text-xs">
+            <TabsTrigger value="mine" className="px-carbon-03 text-xs">
               My jobs ({mine.length})
             </TabsTrigger>
-            <TabsTrigger value="drafts" className="text-xs">
+            <TabsTrigger value="drafts" className="px-carbon-03 text-xs">
               Approvals
             </TabsTrigger>
-            <TabsTrigger value="team" className="text-xs">
+            <TabsTrigger value="team" className="px-carbon-03 text-xs">
               Team
             </TabsTrigger>
           </TabsList>

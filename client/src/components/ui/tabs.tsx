@@ -12,6 +12,9 @@ export interface TabsListProps
   variant?: "line" | "contained"
 }
 
+// Tabs never widen their container. On a narrow window the strip wraps onto a
+// second line instead of hiding tabs behind a horizontal scrollbar, so an
+// operator can always see every section.
 const TabsList = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.List>,
   TabsListProps
@@ -20,7 +23,7 @@ const TabsList = React.forwardRef<
     <TabsPrimitive.List
       ref={ref}
       className={cn(
-        "inline-flex h-12 items-center gap-0",
+        "flex min-h-12 max-w-full flex-wrap items-center gap-0",
         variant === "line" && "border-b border-carbon-gray-20 dark:border-carbon-gray-70",
         variant === "contained" && "bg-carbon-gray-10 dark:bg-carbon-gray-80",
         className
@@ -41,7 +44,7 @@ const TabsTrigger = React.forwardRef<
     <TabsPrimitive.Trigger
       ref={ref}
       className={cn(
-        "inline-flex items-center justify-center whitespace-nowrap px-4 py-3 text-sm font-normal transition-all duration-fast-02 motion-productive",
+        "inline-flex shrink-0 items-center justify-center whitespace-nowrap px-4 py-3 text-sm font-normal transition-all duration-fast-02 motion-productive",
         "text-carbon-gray-70 hover:text-foreground",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         "disabled:pointer-events-none disabled:opacity-50",
