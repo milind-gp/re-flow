@@ -1,6 +1,6 @@
 /** App shell: Carbon UI Shell header, dark side nav, simulator tearsheets. */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ROLE_LABELS, type SessionUser } from '@workshop/shared';
+import { ROLES, ROLE_LABELS, type Role, type SessionUser } from '@workshop/shared';
 import {
   ChevronDown,
   ChevronRight,
@@ -388,48 +388,67 @@ function UserMenu({
     };
   }, [onClose]);
 
-  const centres = Array.from(new Set(users.map((u) => u.centreId)));
+  // The platform admin reports its centre as "Platform" while sharing Chennai's
+  // centre id, so it gets its own group instead of landing under a centre.
+  const platformUsers = users.filter((u) => u.role === 'PLATFORM_ADMIN');
+  const centreGroups = Array.from(new Set(users.map((u) => u.centreId)))
+    .map((centreId) => {
+      const centreUsers = users.filter((u) => u.centreId === centreId && u.role !== 'PLATFORM_ADMIN');
+      // Walk roles in the shared order so sections never reorder between renders.
+      const byRole = ROLES.map((role) => ({
+        role,
+        people: centreUsers.filter((u) => u.role === role),
+      })).filter((group) => group.people.length > 0);
+      return { centreId, centreName: centreUsers[0]?.centreName ?? '', byRole };
+    })
+    .filter((group) => group.byRole.length > 0);
+
+  const renderGroup = (key: string, label: string, byRole: { role: Role; people: SessionUser[] }[]) => (
+    <div key={key} role="group" aria-label={label}>
+      <div className="sticky top-0 z-10 border-b border-border bg-carbon-gray-10 px-carbon-04 py-carbon-02 text-[10px] font-semibold uppercase tracking-wide text-carbon-gray-60">
+        {label}
+      </div>
+      {byRole.map(({ role, people }) => (
+        <div key={role} role="group" aria-label={ROLE_LABELS[role]}>
+          <div className="bg-background px-carbon-05 pb-1 pt-carbon-03 text-[10px] font-semibold uppercase tracking-wide text-carbon-gray-50">
+            {ROLE_LABELS[role]}
+            <span className="ml-1 text-carbon-gray-40">· {people.length}</span>
+          </div>
+          {people.map((user) => (
+            <button
+              key={user.userId}
+              role="menuitem"
+              className={cn(
+                'flex w-full items-center gap-3 py-carbon-02 pl-carbon-06 pr-carbon-04 text-left text-sm transition-colors',
+                'hover:bg-carbon-gray-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+                user.userId === session.userId && 'bg-carbon-blue-10 font-medium text-carbon-blue-70',
+              )}
+              onClick={() => onSwitch(user)}
+            >
+              <span className="min-w-0 flex-1 truncate text-sm font-medium text-carbon-gray-100">
+                {user.name}
+              </span>
+              {user.employeeCode ? (
+                <span className="shrink-0 font-mono text-[10px] text-carbon-gray-50">{user.employeeCode}</span>
+              ) : null}
+              <ChevronRight className="h-3 w-3 shrink-0 text-carbon-gray-40" />
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <div
-      className="absolute right-0 top-12 z-50 max-h-[70vh] w-80 overflow-y-auto bg-background text-foreground shadow-lg"
+      className="absolute right-0 top-12 z-50 max-h-[70vh] w-[22rem] overflow-y-auto bg-background text-foreground shadow-lg"
       onClick={(e) => e.stopPropagation()}
       role="menu"
     >
-      {centres.map((centreId) => {
-        const centreUsers = users.filter((u) => u.centreId === centreId);
-        if (centreUsers.length === 0) return null;
-        return (
-          <div key={centreId}>
-            <div className="border-b border-border bg-carbon-gray-10 px-carbon-04 py-carbon-02 text-[10px] font-semibold uppercase tracking-wide text-carbon-gray-60">
-              {centreUsers[0]?.centreName}
-            </div>
-            {centreUsers.map((user) => (
-              <button
-                key={user.userId}
-                role="menuitem"
-                className={cn(
-                  'flex w-full items-center gap-3 px-carbon-04 py-carbon-03 text-left text-sm transition-colors',
-                  'hover:bg-carbon-gray-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-                  user.userId === session.userId && 'bg-carbon-blue-10 font-medium text-carbon-blue-70',
-                )}
-                onClick={() => onSwitch(user)}
-              >
-                <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
-                  <span className="w-full truncate text-sm font-medium text-carbon-gray-100">
-                    {user.name}
-                  </span>
-                  <span className="w-full truncate text-[10px] uppercase tracking-wide text-carbon-gray-60">
-                    {ROLE_LABELS[user.role]}
-                    {user.employeeCode ? ` · ${user.employeeCode}` : ''}
-                  </span>
-                </span>
-                <ChevronRight className="ml-auto h-3 w-3 shrink-0 text-carbon-gray-40" />
-              </button>
-            ))}
-          </div>
-        );
-      })}
+      {platformUsers.length > 0
+        ? renderGroup('platform', 'Platform', [{ role: 'PLATFORM_ADMIN', people: platformUsers }])
+        : null}
+      {centreGroups.map((group) => renderGroup(group.centreId, group.centreName, group.byRole))}
     </div>
   );
 }
